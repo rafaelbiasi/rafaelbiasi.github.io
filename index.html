@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rafael Costa Biasi | Currículo</title>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --color-text: #263548;
+      --color-muted: #526478;
+      --color-heading: #163656;
+      --color-accent: #176789;
+      --color-border: #d5e0e8;
+      --color-sidebar: #f0f5f8;
+      --color-white: #ffffff;
+    }
+
+     {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 10pt;
+    }
+
+    body {
+      margin: 0;
+      background: #e7edf2;
+      color: var(--color-text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.45;
+    }
+
+    a {
+      color: var(--color-accent);
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .resume {
+      max-width: 210mm;
+      margin: 24px auto;
+      background: var(--color-white);
+      box-shadow: 0 4px 20px rgba(22, 54, 86, 0.12);
+    }
+
+    .header {
+      padding: 24px 28px 19px;
+      border-bottom: 3px solid var(--color-accent);
+    }
+
+    .header h1 {
+      margin: 0;
+      color: var(--color-heading);
+      font-size: 24pt;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+
+    .header .job-title {
+      margin: 6px 0 0;
+      color: var(--color-accent);
+      font-size: 12pt;
+      font-weight: bold;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 31% 69%;
+      align-items: start;
+    }
+
+    .sidebar {
+      min-width: 0;
+      padding: 22px 18px 26px 28px;
+      background: var(--color-sidebar);
+    }
+
+    .main {
+      min-width: 0;
+      padding: 22px 28px 26px 22px;
+    }
+
+    section + section {
+      margin-top: 22px;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--color-border);
+      color: var(--color-heading);
+      font-size: 10.5pt;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 8px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      margin: 5px 0 9px;
+      padding-left: 18px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    .contact-list,
+    .skills-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .contact-list li {
+      margin-bottom: 9px;
+    }
+
+    .contact-label,
+    .skills-list strong {
+      display: block;
+      color: var(--color-heading);
+    }
+
+    .skills-list li {
+      margin-bottom: 9px;
+    }
+
+    .education-heading {
+      margin: 10px 0 4px;
+      color: var(--color-heading);
+      font-weight: bold;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .education-heading:first-of-type {
+      margin-top: 0;
+    }
+
+    .sidebar ul:not(.contact-list):not(.skills-list) {
+      padding-left: 16px;
+    }
+
+    .position {
+      margin-bottom: 19px;
+    }
+
+    .position:last-child {
+      margin-bottom: 0;
+    }
+
+    .position-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 7px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .position-logo {
+      flex: 0 0 24px;
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+
+    .position-heading {
+      min-width: 0;
+    }
+
+    .position h3 {
+      margin: 0;
+      color: var(--color-heading);
+      font-size: 11pt;
+      line-height: 1.3;
+    }
+
+    .position-company {
+      margin: 2px 0 0;
+      color: var(--color-muted);
+      font-size: 9pt;
+      font-weight: bold;
+    }
+
+    .subheading {
+      margin: 9px 0 3px;
+      color: var(--color-heading);
+      font-weight: bold;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .details {
+      margin-top: 7px;
+      font-size: 9pt;
+    }
+
+    .details p {
+      margin-bottom: 4px;
+    }
+
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+
+    @media print {
+      html {
+        font-size: 9pt;
+      }
+
+      body {
+        background: #ffffff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .resume {
+        max-width: none;
+        margin: 0;
+        box-shadow: none;
+      }
+
+      .header {
+        padding: 0 0 12px;
+      }
+
+      .header h1 {
+        font-size: 21pt;
+      }
+
+      .layout {
+        grid-template-columns: 31% 69%;
+      }
+
+      .sidebar {
+        padding: 16px 14px 0 0;
+        background: transparent;
+        border-right: 1px solid var(--color-border);
+      }
+
+      .main {
+        padding: 16px 0 0 16px;
+      }
+
+      section + section {
+        margin-top: 16px;
+      }
+
+      .position {
+        margin-bottom: 15px;
+      }
+
+      li,
+      .details p {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      a {
+        color: inherit;
+      }
+    }
+
+    @media screen and (max-width: 650px) {
+      .resume {
+        margin: 0;
+        box-shadow: none;
+      }
+
+      .header {
+        padding: 22px;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar,
+      .main {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="resume">
+    <header class="header">
+      <h1>Rafael Costa Biasi</h1>
+      <p class="job-title">Analista Programador Java Sênior</p>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <section aria-labelledby="contato">
+          <h2 id="contato">Contato</h2>
+          <ul class="contact-list">
+            <li>
+              <span class="contact-label">E-mail</span>
+              <a href="mailto:rafael.biasi+resume@gmail.com">rafael.biasi+resume@gmail.com</a>
+            </li>
+            <li>
+              <span class="contact-label">LinkedIn</span>
+              <a href="https://www.linkedin.com/in/rafael-biasi/">linkedin.com/in/rafael-biasi/</a>
+            </li>
+            <li>
+              <span class="contact-label">GitHub</span>
+              <a href="https://github.com/rafaelbiasi">github.com/rafaelbiasi</a>
+            </li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="formacao">
+          <h2 id="formacao">Formação Acadêmica e Certificações</h2>
+
+          <p class="education-heading">Formação acadêmica</p>
+          <ul>
+            <li>Tecnólogo em Comunicação Digital Web Design, Universidade Paulista (UNIP) — 2004</li>
+          </ul>
+
+          <p class="education-heading">Cursos e certificações</p>
+          <ul>
+            <li>Academia do Java, Globalcode — 2006</li>
+            <li>Sun Certified Java Programmer (SCJP) 5.0 — 2008</li>
+            <li>Academia do Arquiteto, Globalcode — 2012</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="habilidades">
+          <h2 id="habilidades">Habilidades Técnicas</h2>
+          <ul class="skills-list">
+            <li>
+              <strong>Linguagens</strong>
+              Java (versões 6 a 21) e Groovy.
+            </li>
+            <li>
+              <strong>Frameworks e tecnologias</strong>
+              Spring Boot, Spring MVC, Spring RCP, Angular, Struts, Hibernate,
+              EJB, JSF/RichFaces, SAP Commerce/Hybris e Apache Camel.
+            </li>
+            <li>
+              <strong>Arquitetura e integração</strong>
+              Microserviços, BFF, REST e Web Services.
+            </li>
+            <li>
+              <strong>Bancos de dados</strong>
+              Oracle Database e MySQL.
+            </li>
+            <li>
+              <strong>Testes</strong>
+              JUnit, Mockito, PowerMock e Mocha.
+            </li>
+            <li>
+              <strong>Controle de versão e build</strong>
+              Git, SVN, Maven e ANT.
+            </li>
+            <li>
+              <strong>IDEs</strong>
+              IntelliJ IDEA, Eclipse e NetBeans.
+            </li>
+            <li>
+              <strong>Web e front-end</strong>
+              HTML5, JavaScript, Node.js, jQuery, JSP e CSS.
+            </li>
+            <li>
+              <strong>Servidores de aplicação</strong>
+              Tomcat, JBoss, WebLogic e GlassFish.
+            </li>
+            <li>
+              <strong>Colaboração</strong>
+              Jira e IBM RTC.
+            </li>
+            <li>
+              <strong>Metodologias ágeis</strong>
+              Scrum e Extreme Programming.
+            </li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="conhecimentos">
+          <h2 id="conhecimentos">Conhecimentos Adicionais</h2>
+          <ul class="skills-list">
+            <li>
+              <strong>Ferramentas de inteligência artificial</strong>
+              ChatGPT e Copilot.
+            </li>
+            <li>
+              <strong>Internet das Coisas (IoT)</strong>
+              Arduino e Raspberry Pi.
+            </li>
+            <li>
+              <strong>Interesses técnicos</strong>
+              Eletrônica básica, impressão 3D e gravação e corte a laser.
+            </li>
+          </ul>
+        </section>
+      </aside>
+
+      <main class="main">
+        <section aria-labelledby="resumo">
+          <h2 id="resumo">Resumo Profissional</h2>
+          <p>
+            Analista Programador Java Sênior com experiência em desenvolvimento
+            Java desde 2006, com foco em backend. Atuação em arquitetura e
+            desenvolvimento de microserviços, integrações e aplicações web e
+            desktop. Experiência com suporte técnico a equipes, processos de
+            deploy e metodologias ágeis.
+          </p>
+        </section>
+
+        <section aria-labelledby="objetivo">
+          <h2 id="objetivo">Objetivo</h2>
+          <p>
+            Atuar como Analista Programador Backend Java, contribuindo com
+            desenvolvimento de software e arquitetura de soluções.
+          </p>
+        </section>
+
+        <section aria-labelledby="experiencia">
+          <h2 id="experiencia">Experiência Profissional</h2>
+
+          <article class="position">
+            <header class="position-header">
+              <img class="position-logo" src="icons/Nava.ico" alt="" width="24" height="24">
+              <div class="position-heading">
+                <h3>Analista Desenvolvedor Java</h3>
+                <p class="position-company">Nava | Jun/2024 – Atual</p>
+              </div>
+            </header>
+
+            <p class="subheading">Projetos</p>
+            <ul>
+              <li>
+                <strong>Banco BV:</strong> modernização de sistemas legados de
+                finanças em Struts para Spring Boot e Angular, com apoio de
+                inteligência artificial. Atuação praticamente individual no projeto.
+              </li>
+              <li>
+                <strong>Banco BV:</strong> participação pontual em um sistema
+                de inteligência artificial para responder a perguntas sobre o
+                negócio com base em dados.
+              </li>
+              <li>
+                <strong>Nava — Plataforma Flex/Alma:</strong> atuação principalmente
+                na manutenção da plataforma de monitoramento de infraestrutura de
+                TI, incluindo servidores, redes, cloud e aplicações. Participação
+                também na implementação de funcionalidades, como a integração com
+                o GLPI, que substituiu a integração anterior com o Jira. Plataforma
+                da própria Nava que atende múltiplos clientes.
+              </li>
+              <li>
+                <strong>Vtal S.A.:</strong> atuação na arquitetura e no
+                desenvolvimento de microserviços para um sistema de abertura
+                de tickets.
+              </li>
+            </ul>
+
+            <p class="subheading">Arquitetura no projeto de modernização do Banco BV</p>
+            <ul>
+              <li>
+                Microserviços atômicos responsáveis pelo acesso à base de dados
+                e por parte das regras de negócio.
+              </li>
+              <li>
+                BFF responsável pela integração dos serviços atômicos e por
+                outras regras de negócio relacionadas à integração.
+              </li>
+              <li>Front-end desenvolvido em Angular.</li>
