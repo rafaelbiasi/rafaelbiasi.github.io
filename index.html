@@ -3,108 +3,110 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rafael Costa Biasi | Currículo</title>
+
+  <title>Rafael Costa Biasi | Analista Programador Java Sênior</title>
 
   <style>
     :root {
       color-scheme: light;
-      --color-text: #263548;
-      --color-muted: #526478;
-      --color-heading: #163656;
-      --color-accent: #176789;
-      --color-border: #d5e0e8;
-      --color-sidebar: #f0f5f8;
-      --color-white: #ffffff;
+      --ink: #1f2937;
+      --muted: #566476;
+      --accent: #155e75;
+      --accent-dark: #164e63;
+      --line: #d9e2e8;
+      --sidebar: #f2f6f8;
+      --paper: #ffffff;
     }
 
-     {
+    * {
       box-sizing: border-box;
     }
 
     html {
-      font-size: 10pt;
+      font-size: 15px;
     }
 
     body {
       margin: 0;
-      background: #e7edf2;
-      color: var(--color-text);
+      background: #e9eef1;
+      color: var(--ink);
       font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.45;
+      line-height: 1.5;
+      overflow-wrap: break-word;
     }
 
     a {
-      color: var(--color-accent);
+      color: var(--accent-dark);
       text-decoration: none;
-      overflow-wrap: anywhere;
     }
 
-    a:hover {
+    a:hover,
+    a:focus-visible {
       text-decoration: underline;
     }
 
     .resume {
-      max-width: 210mm;
-      margin: 24px auto;
-      background: var(--color-white);
-      box-shadow: 0 4px 20px rgba(22, 54, 86, 0.12);
+      width: min(100%, 1120px);
+      margin: 32px auto;
+      background: var(--paper);
+      box-shadow: 0 8px 30px rgba(20, 40, 50, 0.1);
     }
 
     .header {
-      padding: 24px 28px 19px;
-      border-bottom: 3px solid var(--color-accent);
+      padding: 42px 48px 34px;
+      border-bottom: 4px solid var(--accent);
     }
 
     .header h1 {
       margin: 0;
-      color: var(--color-heading);
-      font-size: 24pt;
+      color: #102f3b;
+      font-size: 2.4rem;
       line-height: 1.1;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.035em;
     }
 
-    .header .job-title {
-      margin: 6px 0 0;
-      color: var(--color-accent);
-      font-size: 12pt;
-      font-weight: bold;
+    .role {
+      margin: 10px 0 0;
+      color: var(--accent);
+      font-size: 1.12rem;
+      font-weight: 700;
     }
 
     .layout {
       display: grid;
-      grid-template-columns: 31% 69%;
+      grid-template-columns: minmax(0, 31%) minmax(0, 69%);
       align-items: start;
     }
 
     .sidebar {
       min-width: 0;
-      padding: 22px 18px 26px 28px;
-      background: var(--color-sidebar);
+      padding: 34px 28px 42px 38px;
+      background: var(--sidebar);
     }
 
     .main {
       min-width: 0;
-      padding: 22px 28px 26px 22px;
+      padding: 34px 42px 42px 36px;
     }
 
-    section + section {
-      margin-top: 22px;
+    .section + .section {
+      margin-top: 30px;
     }
 
-    h2 {
-      margin: 0 0 10px;
-      padding-bottom: 5px;
-      border-bottom: 1px solid var(--color-border);
-      color: var(--color-heading);
-      font-size: 10.5pt;
-      letter-spacing: 0.05em;
+    .section-title {
+      margin: 0 0 15px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+      color: var(--accent-dark);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1.3;
       text-transform: uppercase;
-      break-after: avoid;
-      page-break-after: avoid;
     }
 
     p {
-      margin: 0 0 8px;
+      margin: 0 0 10px;
     }
 
     p:last-child {
@@ -112,117 +114,140 @@
     }
 
     ul {
-      margin: 5px 0 9px;
-      padding-left: 18px;
+      margin: 0;
+      padding-left: 19px;
     }
 
-    li {
-      margin-bottom: 4px;
-    }
-
-    li:last-child {
-      margin-bottom: 0;
+    li + li {
+      margin-top: 5px;
     }
 
     .contact-list,
-    .skills-list {
+    .skill-list {
       margin: 0;
       padding: 0;
       list-style: none;
     }
 
-    .contact-list li {
-      margin-bottom: 9px;
+    .contact-list li + li,
+    .skill-list li + li {
+      margin-top: 12px;
     }
 
     .contact-label,
-    .skills-list strong {
+    .skill-list strong {
       display: block;
-      color: var(--color-heading);
+      margin-bottom: 2px;
+      color: #263d49;
+      font-size: 0.85rem;
     }
 
-    .skills-list li {
-      margin-bottom: 9px;
-    }
-
-    .education-heading {
-      margin: 10px 0 4px;
-      color: var(--color-heading);
-      font-weight: bold;
-      break-after: avoid;
-      page-break-after: avoid;
-    }
-
-    .education-heading:first-of-type {
-      margin-top: 0;
-    }
-
-    .sidebar ul:not(.contact-list):not(.skills-list) {
-      padding-left: 16px;
-    }
-
-    .position {
-      margin-bottom: 19px;
-    }
-
-    .position:last-child {
-      margin-bottom: 0;
-    }
-
-    .position-header {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 7px;
-      break-after: avoid;
-      page-break-after: avoid;
-    }
-
-    .position-logo {
-      flex: 0 0 24px;
-      width: 24px;
-      height: 24px;
-      object-fit: contain;
-    }
-
-    .position-heading {
-      min-width: 0;
-    }
-
-    .position h3 {
-      margin: 0;
-      color: var(--color-heading);
-      font-size: 11pt;
-      line-height: 1.3;
-    }
-
-    .position-company {
-      margin: 2px 0 0;
-      color: var(--color-muted);
-      font-size: 9pt;
-      font-weight: bold;
+    .contact-list a {
+      overflow-wrap: anywhere;
     }
 
     .subheading {
-      margin: 9px 0 3px;
-      color: var(--color-heading);
-      font-weight: bold;
-      break-after: avoid;
-      page-break-after: avoid;
+      margin: 17px 0 8px;
+      color: #263d49;
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .subheading:first-of-type {
+      margin-top: 0;
+    }
+
+    .education-list li + li {
+      margin-top: 8px;
+    }
+
+    .experience + .experience {
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+
+    .experience-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      margin-bottom: 14px;
+    }
+
+    .company-logo {
+      flex: 0 0 28px;
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      margin-top: 2px;
+    }
+
+    .experience-heading {
+      min-width: 0;
+    }
+
+    .experience-heading h3 {
+      margin: 0;
+      color: #173d4b;
+      font-size: 1.08rem;
+      line-height: 1.35;
+    }
+
+    .experience-meta {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .experience h4 {
+      margin: 15px 0 7px;
+      color: #344b57;
+      font-size: 0.93rem;
+      line-height: 1.35;
     }
 
     .details {
-      margin-top: 7px;
-      font-size: 9pt;
+      margin-top: 14px;
+      color: #344b57;
+      font-size: 0.93rem;
     }
 
-    .details p {
-      margin-bottom: 4px;
+    .details p + p {
+      margin-top: 5px;
+    }
+
+    @media screen and (max-width: 700px) {
+      body {
+        background: var(--paper);
+      }
+
+      .resume {
+        margin: 0;
+        box-shadow: none;
+      }
+
+      .header {
+        padding: 32px 24px 26px;
+      }
+
+      .header h1 {
+        font-size: 2rem;
+      }
+
+      .layout {
+        display: block;
+      }
+
+      .sidebar,
+      .main {
+        padding: 28px 24px;
+      }
     }
 
     @page {
       size: A4;
-      margin: 12mm;
+      margin: 13mm 12mm;
     }
 
     @media print {
@@ -232,44 +257,72 @@
 
       body {
         background: #ffffff;
+        line-height: 1.4;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
 
       .resume {
-        max-width: none;
+        width: 100%;
         margin: 0;
         box-shadow: none;
       }
 
       .header {
-        padding: 0 0 12px;
+        padding: 0 0 5mm;
+        border-bottom-width: 2px;
       }
 
       .header h1 {
         font-size: 21pt;
       }
 
+      .role {
+        margin-top: 2mm;
+        font-size: 10.5pt;
+      }
+
       .layout {
-        grid-template-columns: 31% 69%;
+        display: grid;
+        grid-template-columns: minmax(0, 31%) minmax(0, 69%);
+        align-items: start;
       }
 
       .sidebar {
-        padding: 16px 14px 0 0;
+        padding: 6mm 5mm 0 0;
         background: transparent;
-        border-right: 1px solid var(--color-border);
       }
 
       .main {
-        padding: 16px 0 0 16px;
+        padding: 6mm 0 0 5mm;
+        border-left: 1px solid var(--line);
       }
 
-      section + section {
-        margin-top: 16px;
+      .section + .section {
+        margin-top: 6mm;
       }
 
-      .position {
-        margin-bottom: 15px;
+      .section-title {
+        margin-bottom: 3mm;
+        padding-bottom: 2mm;
+      }
+
+      .experience + .experience {
+        margin-top: 5mm;
+        padding-top: 4mm;
+      }
+
+      .experience-header {
+        margin-bottom: 3mm;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      .experience h4,
+      .section-title,
+      .subheading {
+        break-after: avoid;
+        page-break-after: avoid;
       }
 
       li,
@@ -278,44 +331,32 @@
         page-break-inside: avoid;
       }
 
+      p,
+      li {
+        orphans: 3;
+        widows: 3;
+      }
+
       a {
         color: inherit;
-      }
-    }
-
-    @media screen and (max-width: 650px) {
-      .resume {
-        margin: 0;
-        box-shadow: none;
-      }
-
-      .header {
-        padding: 22px;
-      }
-
-      .layout {
-        grid-template-columns: 1fr;
-      }
-
-      .sidebar,
-      .main {
-        padding: 22px;
+        text-decoration: none;
       }
     }
   </style>
 </head>
 
 <body>
-  <div class="resume">
+  <article class="resume">
     <header class="header">
       <h1>Rafael Costa Biasi</h1>
-      <p class="job-title">Analista Programador Java Sênior</p>
+      <p class="role">Analista Programador Java Sênior</p>
     </header>
 
     <div class="layout">
       <aside class="sidebar">
-        <section aria-labelledby="contato">
-          <h2 id="contato">Contato</h2>
+        <section class="section" aria-labelledby="contato">
+          <h2 class="section-title" id="contato">Contato</h2>
+
           <ul class="contact-list">
             <li>
               <span class="contact-label">E-mail</span>
@@ -323,46 +364,46 @@
             </li>
             <li>
               <span class="contact-label">LinkedIn</span>
-              <a href="https://www.linkedin.com/in/rafael-biasi/">linkedin.com/in/rafael-biasi/</a>
+              <a href="https://www.linkedin.com/in/rafael-biasi/">https://www.linkedin.com/in/rafael-biasi/</a>
             </li>
             <li>
               <span class="contact-label">GitHub</span>
-              <a href="https://github.com/rafaelbiasi">github.com/rafaelbiasi</a>
+              <a href="https://github.com/rafaelbiasi">https://github.com/rafaelbiasi</a>
             </li>
           </ul>
         </section>
 
-        <section aria-labelledby="formacao">
-          <h2 id="formacao">Formação Acadêmica e Certificações</h2>
+        <section class="section" aria-labelledby="formacao">
+          <h2 class="section-title" id="formacao">Formação Acadêmica e Certificações</h2>
 
-          <p class="education-heading">Formação acadêmica</p>
-          <ul>
+          <h3 class="subheading">Formação acadêmica</h3>
+          <ul class="education-list">
             <li>Tecnólogo em Comunicação Digital Web Design, Universidade Paulista (UNIP) — 2004</li>
           </ul>
 
-          <p class="education-heading">Cursos e certificações</p>
-          <ul>
+          <h3 class="subheading">Cursos e certificações</h3>
+          <ul class="education-list">
             <li>Academia do Java, Globalcode — 2006</li>
             <li>Sun Certified Java Programmer (SCJP) 5.0 — 2008</li>
             <li>Academia do Arquiteto, Globalcode — 2012</li>
           </ul>
         </section>
 
-        <section aria-labelledby="habilidades">
-          <h2 id="habilidades">Habilidades Técnicas</h2>
-          <ul class="skills-list">
+        <section class="section" aria-labelledby="habilidades">
+          <h2 class="section-title" id="habilidades">Habilidades Técnicas</h2>
+
+          <ul class="skill-list">
             <li>
               <strong>Linguagens</strong>
               Java (versões 6 a 21) e Groovy.
             </li>
             <li>
               <strong>Frameworks e tecnologias</strong>
-              Spring Boot, Spring MVC, Spring RCP, Angular, Struts, Hibernate,
-              EJB, JSF/RichFaces, SAP Commerce/Hybris e Apache Camel.
+              Spring Boot, Spring MVC, Spring RCP, Angular, Struts, Hibernate, EJB, JSF/RichFaces, SAP Commerce/Hybris e Apache Camel.
             </li>
             <li>
               <strong>Arquitetura e integração</strong>
-              Microserviços, BFF, REST e Web Services.
+              microserviços, BFF, REST e Web Services.
             </li>
             <li>
               <strong>Bancos de dados</strong>
@@ -398,93 +439,181 @@
             </li>
           </ul>
         </section>
-
-        <section aria-labelledby="conhecimentos">
-          <h2 id="conhecimentos">Conhecimentos Adicionais</h2>
-          <ul class="skills-list">
-            <li>
-              <strong>Ferramentas de inteligência artificial</strong>
-              ChatGPT e Copilot.
-            </li>
-            <li>
-              <strong>Internet das Coisas (IoT)</strong>
-              Arduino e Raspberry Pi.
-            </li>
-            <li>
-              <strong>Interesses técnicos</strong>
-              Eletrônica básica, impressão 3D e gravação e corte a laser.
-            </li>
-          </ul>
-        </section>
       </aside>
 
       <main class="main">
-        <section aria-labelledby="resumo">
-          <h2 id="resumo">Resumo Profissional</h2>
-          <p>
-            Analista Programador Java Sênior com experiência em desenvolvimento
-            Java desde 2006, com foco em backend. Atuação em arquitetura e
-            desenvolvimento de microserviços, integrações e aplicações web e
-            desktop. Experiência com suporte técnico a equipes, processos de
-            deploy e metodologias ágeis.
-          </p>
+        <section class="section" aria-labelledby="resumo">
+          <h2 class="section-title" id="resumo">Resumo Profissional</h2>
+          <p>Analista Programador Java Sênior com experiência em desenvolvimento Java desde 2006, com foco em backend. Atuação em arquitetura e desenvolvimento de microserviços, integrações e aplicações web e desktop. Experiência com suporte técnico a equipes, processos de deploy e metodologias ágeis.</p>
         </section>
 
-        <section aria-labelledby="objetivo">
-          <h2 id="objetivo">Objetivo</h2>
-          <p>
-            Atuar como Analista Programador Backend Java, contribuindo com
-            desenvolvimento de software e arquitetura de soluções.
-          </p>
+        <section class="section" aria-labelledby="objetivo">
+          <h2 class="section-title" id="objetivo">Objetivo</h2>
+          <p>Atuar como Analista Programador Backend Java, contribuindo com desenvolvimento de software e arquitetura de soluções.</p>
         </section>
 
-        <section aria-labelledby="experiencia">
-          <h2 id="experiencia">Experiência Profissional</h2>
+        <section class="section" aria-labelledby="experiencia">
+          <h2 class="section-title" id="experiencia">Experiência Profissional</h2>
 
-          <article class="position">
-            <header class="position-header">
-              <img class="position-logo" src="icons/Nava.ico" alt="" width="24" height="24">
-              <div class="position-heading">
+          <article class="experience">
+            <header class="experience-header">
+              <img class="company-logo" src="icons/Nava.ico" alt="" width="28" height="28">
+              <div class="experience-heading">
                 <h3>Analista Desenvolvedor Java</h3>
-                <p class="position-company">Nava | Jun/2024 – Atual</p>
+                <p class="experience-meta">Nava | Jun/2024 – Atual</p>
               </div>
             </header>
 
-            <p class="subheading">Projetos</p>
+            <h4>Projetos</h4>
             <ul>
-              <li>
-                <strong>Banco BV:</strong> modernização de sistemas legados de
-                finanças em Struts para Spring Boot e Angular, com apoio de
-                inteligência artificial. Atuação praticamente individual no projeto.
-              </li>
-              <li>
-                <strong>Banco BV:</strong> participação pontual em um sistema
-                de inteligência artificial para responder a perguntas sobre o
-                negócio com base em dados.
-              </li>
-              <li>
-                <strong>Nava — Plataforma Flex/Alma:</strong> atuação principalmente
-                na manutenção da plataforma de monitoramento de infraestrutura de
-                TI, incluindo servidores, redes, cloud e aplicações. Participação
-                também na implementação de funcionalidades, como a integração com
-                o GLPI, que substituiu a integração anterior com o Jira. Plataforma
-                da própria Nava que atende múltiplos clientes.
-              </li>
-              <li>
-                <strong>Vtal S.A.:</strong> atuação na arquitetura e no
-                desenvolvimento de microserviços para um sistema de abertura
-                de tickets.
-              </li>
+              <li><strong>Banco BV:</strong> modernização de sistemas legados de finanças em Struts para Spring Boot e Angular, com apoio de inteligência artificial. Atuação praticamente individual no projeto.</li>
+              <li><strong>Banco BV:</strong> participação pontual em um sistema de inteligência artificial para responder a perguntas sobre o negócio com base em dados.</li>
+              <li><strong>Nava — Plataforma Flex/Alma:</strong> atuação principalmente na manutenção da plataforma de monitoramento de infraestrutura de TI, incluindo servidores, redes, cloud e aplicações. Participação também na implementação de funcionalidades, como a integração com o GLPI, que substituiu a integração anterior com o Jira. Plataforma da própria Nava que atende múltiplos clientes.</li>
+              <li><strong>Vtal S.A.:</strong> atuação na arquitetura e no desenvolvimento de microserviços para um sistema de abertura de tickets.</li>
             </ul>
 
-            <p class="subheading">Arquitetura no projeto de modernização do Banco BV</p>
+            <h4>Arquitetura no projeto de modernização do Banco BV</h4>
             <ul>
-              <li>
-                Microserviços atômicos responsáveis pelo acesso à base de dados
-                e por parte das regras de negócio.
-              </li>
-              <li>
-                BFF responsável pela integração dos serviços atômicos e por
-                outras regras de negócio relacionadas à integração.
-              </li>
+              <li>Microserviços atômicos responsáveis pelo acesso à base de dados e por parte das regras de negócio.</li>
+              <li>BFF responsável pela integração dos serviços atômicos e por outras regras de negócio relacionadas à integração.</li>
               <li>Front-end desenvolvido em Angular.</li>
+            </ul>
+
+            <h4>Outras atividades</h4>
+            <ul>
+              <li>Suporte técnico em tecnologias front-end e back-end para resolução de problemas.</li>
+            </ul>
+
+            <div class="details">
+              <p><strong>Tecnologias:</strong> Java 11 e 21, Spring Boot, Angular, microserviços, Swagger, MySQL, REST, JUnit, Mockito, Maven, IntelliJ IDEA e Git.</p>
+              <p><strong>Metodologia:</strong> Scrum.</p>
+            </div>
+          </article>
+
+          <article class="experience">
+            <header class="experience-header">
+              <div class="experience-heading">
+                <h3>Projetos Pessoais e Desenvolvimento Contínuo</h3>
+                <p class="experience-meta">Jan/2023 – Jun/2024</p>
+              </div>
+            </header>
+
+            <ul>
+              <li>Estudo independente de tecnologias, frameworks e práticas de desenvolvimento de software.</li>
+              <li>Experimentação com ChatGPT e Copilot e aprofundamento em IoT, com integração entre hardware e software.</li>
+            </ul>
+          </article>
+
+          <article class="experience">
+            <header class="experience-header">
+              <img class="company-logo" src="icons/Keyrus.png" alt="" width="28" height="28">
+              <div class="experience-heading">
+                <h3>Analista Desenvolvedor Java Sênior</h3>
+                <p class="experience-meta">Keyrus Brasil | Mar/2018 – Jan/2023</p>
+              </div>
+            </header>
+
+            <h4>Projetos</h4>
+            <ul>
+              <li><strong>Amway:</strong> migração de versão do sistema de pagamento da Braspag, implementação da autenticação 3DS 2.0 e atuação em projeto de migração de versão do Hybris.</li>
+              <li><strong>Alkosto:</strong> implementação de multi-sites no site Alkomprar e configuração dos sites Ktronix, Kalley e Alkosto.</li>
+              <li><strong>Carrefour:</strong> atuação em projeto de mudança de centro de distribuição e implementação de multi-CD; manutenção da API do aplicativo mobile e implementação de testes com Node.js e Mocha.</li>
+            </ul>
+
+            <h4>Outras atividades</h4>
+            <ul>
+              <li>Desenvolvimento de scripts dinâmicos em Groovy na plataforma Hybris para manutenção, relatórios, módulo de promoções, tarefas agendadas e diagnóstico e suporte.</li>
+              <li>Suporte técnico às equipes de front-end e back-end, sem responsabilidade direta pela gestão organizacional do time.</li>
+              <li>Implementação de automatizações para conexão VPN e outras rotinas diárias.</li>
+              <li>Responsabilidade pelo merge e deploy de tarefas em ambientes de teste e produção.</li>
+            </ul>
+
+            <div class="details">
+              <p><strong>Tecnologias:</strong> SAP Commerce/Hybris, Java 17, Groovy, Spring, MySQL, REST, JUnit, Mockito, PowerMock, Maven, Git, IntelliJ IDEA, JavaScript, Node.js e Mocha.</p>
+              <p><strong>Metodologia:</strong> Scrum.</p>
+            </div>
+          </article>
+
+          <article class="experience">
+            <header class="experience-header">
+              <img class="company-logo" src="icons/Flexvision.jpg" alt="" width="28" height="28">
+              <div class="experience-heading">
+                <h3>Analista Desenvolvedor Java</h3>
+                <p class="experience-meta">Flexvision (atualmente Nava) | Dez/2016 – Mar/2018</p>
+              </div>
+            </header>
+
+            <h4>Projetos</h4>
+            <ul>
+              <li><strong>Oi S.A.:</strong> atuação na arquitetura e no desenvolvimento de middleware com Apache Camel para cadastro e edição de equipamentos de rede em quatro sistemas internos, utilizando o Jira como fonte de dados.</li>
+              <li><strong>Sistemas de monitoramento de rede:</strong> desenvolvimento de API REST para cadastro e edição de equipamentos de rede.</li>
+            </ul>
+
+            <h4>Outras atividades</h4>
+            <ul>
+              <li>Suporte técnico em tecnologias front-end e back-end, sem responsabilidade direta pela gestão organizacional do time.</li>
+            </ul>
+
+            <div class="details">
+              <p><strong>Tecnologias:</strong> Java 8, Spring, JDBC, Jira API, Google Guava, Apache Camel, Hibernate Validator, Swagger, GlassFish, MySQL, REST, JUnit, Mockito, Maven, IntelliJ IDEA e Subversion.</p>
+              <p><strong>Metodologia:</strong> Scrum.</p>
+            </div>
+          </article>
+
+          <article class="experience">
+            <header class="experience-header">
+              <img class="company-logo" src="icons/Spread.png" alt="" width="28" height="28">
+              <div class="experience-heading">
+                <h3>Desenvolvedor de Sistemas</h3>
+                <p class="experience-meta">Spread Tecnologia (alocado na Petrobras) | Set/2012 – Mar/2016</p>
+              </div>
+            </header>
+
+            <h4>Projetos</h4>
+            <ul>
+              <li><strong>Sistema de logística:</strong> atuação em projeto de versionamento, mesclagem e resolução de conflitos de dados de cenários logísticos.</li>
+              <li><strong>Diagrama visual logístico:</strong> desenvolvimento de diagrama com NetBeans Visual Library, incluindo componentes e roteamento customizados.</li>
+            </ul>
+
+            <h4>Outras atividades</h4>
+            <ul>
+              <li>Desenvolvimento, integração e suporte em dois projetos integrados de logística: um web e outro desktop.</li>
+            </ul>
+
+            <div class="details">
+              <p><strong>Tecnologias:</strong> Java 8, Spring, Spring RCP, Spring MVC, Applet, EJB, JSF/RichFaces, Hibernate, NetBeans RCP, Swing, NetBeans Visual Library, WebLogic, Oracle Database, JUnit, Mockito, HTML5, JavaScript, jQuery, IntelliJ IDEA, Eclipse, NetBeans, Maven, ANT, Git, IBM RTC, Web Services e REST.</p>
+              <p><strong>Metodologia:</strong> Scrum.</p>
+            </div>
+          </article>
+
+          <article class="experience">
+            <header class="experience-header">
+              <img class="company-logo" src="icons/Freeddom.jpg" alt="" width="28" height="28">
+              <div class="experience-heading">
+                <h3>Analista de Sistemas</h3>
+                <p class="experience-meta">Freeddom (antiga Paggo) | Ago/2008 – Ago/2012</p>
+              </div>
+            </header>
+
+            <h4>Projetos</h4>
+            <ul>
+              <li><strong>Sistema de atendimento ao cliente:</strong> integração de URA com o sistema de atendimento.</li>
+              <li><strong>Sistema de cartão de crédito:</strong> participação na modularização e adequação de código.</li>
+            </ul>
+
+            <h4>Outras atividades</h4>
+            <ul>
+              <li>Desenvolvimento de funcionalidades e manutenção de sistema de gestão de pagamentos mobile.</li>
+            </ul>
+
+            <div class="details">
+              <p><strong>Tecnologias:</strong> Java 6, Spring, Struts, Hibernate, Oracle Database, JUnit, Mockito, JSP, HTML5, JavaScript, jQuery, CSS, Eclipse, Maven, SVN, Tomcat e JBoss.</p>
+              <p><strong>Metodologia:</strong> Extreme Programming.</p>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </article>
+</body>
+</html>
