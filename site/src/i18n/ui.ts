@@ -24,9 +24,29 @@ const ptBr = {
   'home.role': 'Desenvolvedor Back-end Java',
   'home.placeholder': 'Página de exemplo. O conteúdo definitivo vem na tarefa T05.',
   'footer.source': 'Código-fonte',
+  'cv.title': 'Currículo',
+  'cv.contact': 'Contato',
+  'cv.email': 'E-mail',
+  'cv.summary': 'Resumo',
+  'cv.skills': 'Habilidades',
+  'cv.skills.main': 'Principais',
+  'cv.skills.also': 'Também',
+  'cv.experience': 'Experiência',
+  'cv.projects': 'Projetos pessoais',
+  'cv.education': 'Formação',
+  'cv.languages': 'Idiomas',
+  'cv.present': 'atual',
+  'cv.dateTo': 'a',
 } as const;
 
 export type UiKey = keyof typeof ptBr;
+
+/** Abreviações dos meses, usadas no formato "Jun/2024". */
+export const months: { 'pt-br': readonly string[] } & Partial<
+  Record<Exclude<Lang, 'pt-br'>, readonly string[]>
+> = {
+  'pt-br': ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
+};
 
 /** O pt-BR é completo; os demais idiomas podem ter traduções parciais. */
 export const ui: { 'pt-br': Record<UiKey, string> } & Record<

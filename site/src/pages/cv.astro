@@ -1,0 +1,18 @@
+---
+import { getEntry } from 'astro:content';
+import Curriculo from '../components/cv/Curriculo.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+const lang: Lang = 'pt-br';
+const t = useTranslations(lang);
+const cv = (await getEntry('cv', lang))?.data;
+const description = cv
+  ? `${cv.cabecalho.nome}, ${cv.cabecalho.cargo}. ${cv.cabecalho.localizacao}.`
+  : t('cv.title');
+---
+
+<BaseLayout title={t('cv.title')} description={description}>
+  <Curriculo lang={lang} />
+</BaseLayout>

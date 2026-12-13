@@ -4,7 +4,7 @@
  */
 import Seo from '../components/Seo.astro';
 import { languages } from '../i18n/ui';
-import { getLangFromUrl, localizePath, useTranslations } from '../i18n/utils';
+import { getLangFromUrl, localizePath, normalizePath, useTranslations } from '../i18n/utils';
 import '../styles/global.css';
 
 export interface Props {
@@ -18,6 +18,12 @@ export interface Props {
 const { title, description, image, imageAlt, noindex } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+
+const navItems = [
+  { href: localizePath('/', lang), label: t('nav.home') },
+  { href: localizePath('/cv/', lang), label: t('nav.cv') },
+];
+const currentPath = normalizePath(Astro.url.pathname);
 ---
 
 <!doctype html>
@@ -44,7 +50,18 @@ const t = useTranslations(lang);
         <a class="site-name" href={localizePath('/', lang)}>{t('site.name')}</a>
         <nav aria-label={t('nav.label')}>
           <ul>
-            <li><a href={localizePath('/', lang)}>{t('nav.home')}</a></li>
+            {
+              navItems.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={normalizePath(item.href) === currentPath ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
           </ul>
         </nav>
       </div>
@@ -97,6 +114,12 @@ const t = useTranslations(lang);
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  nav a[aria-current='page'] {
+    color: var(--color-text);
+    font-weight: var(--font-weight-bold);
+    text-decoration: none;
   }
 
   main {
