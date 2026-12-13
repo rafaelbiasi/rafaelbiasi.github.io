@@ -1,0 +1,156 @@
+---
+/**
+ * Página inicial (T05). Todo o conteúdo vem do YAML do currículo, a mesma
+ * fonte de /cv; aqui só há rótulos de interface.
+ */
+import { getEntry } from 'astro:content';
+import Monograma from '../components/home/Monograma.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Lang } from '../i18n/ui';
+import { localizePath, useTranslations } from '../i18n/utils';
+
+const lang: Lang = 'pt-br';
+const t = useTranslations(lang);
+
+const entry = await getEntry('cv', lang);
+if (!entry) {
+  throw new Error(
+    `Currículo não encontrado para o idioma "${lang}": crie src/content/cv/${lang}.yaml.`,
+  );
+}
+const cv = entry.data;
+const description = `${cv.cabecalho.nome}, ${cv.cabecalho.cargo}. ${cv.resumo}`;
+---
+
+<BaseLayout title={cv.cabecalho.cargo} description={description}>
+  <section class="apresentacao" aria-labelledby="nome">
+    <div class="titulo">
+      <Monograma />
+      <div>
+        <h1 id="nome">{cv.cabecalho.nome}</h1>
+        <p class="cargo">{cv.cabecalho.cargo}</p>
+      </div>
+    </div>
+    <p class="local">{cv.cabecalho.localizacao}. {cv.cabecalho.preferencia}</p>
+    <p class="resumo">{cv.resumo}</p>
+
+    <ul class="links" aria-label={t('home.links')}>
+      <li><a class="botao principal" href={localizePath('/cv/', lang)}>{t('home.cv')}</a></li>
+      {
+        cv.contato.links.map((link) => (
+          <li>
+            <a class="botao" href={link.url}>
+              {link.rotulo}
+            </a>
+          </li>
+        ))
+      }
+      <li><a class="botao" href={`mailto:${cv.contato.email}`}>{t('cv.email')}</a></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="projetos">
+    <h2 id="projetos">{t('cv.projects')}</h2>
+    <ul class="projetos">
+      {
+        cv.projetos.map((p) => (
+          <li>
+            <strong>{p.nome}:</strong> {p.descricao}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  {cv.contato.freelance && <p class="freelance">{cv.contato.freelance}</p>}
+</BaseLayout>
+
+<style>
+  .titulo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: var(--font-size-2xl);
+    line-height: var(--line-height-tight);
+  }
+
+  .cargo {
+    margin: var(--space-1) 0 0;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-accent);
+  }
+
+  .local {
+    margin: var(--space-3) 0 0;
+    color: var(--color-text-muted);
+  }
+
+  .resumo {
+    margin: var(--space-3) 0 0;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .botao {
+    display: inline-block;
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3);
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius);
+    color: var(--color-accent);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.5;
+    text-decoration: none;
+  }
+
+  .botao:hover {
+    background: var(--color-surface);
+  }
+
+  .botao.principal {
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
+
+  .botao.principal:hover {
+    background: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+  }
+
+  section + section {
+    margin-top: var(--space-5);
+  }
+
+  h2 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--font-size-xl);
+  }
+
+  .projetos {
+    margin: 0;
+    padding-left: var(--space-4);
+  }
+
+  .projetos li + li {
+    margin-top: var(--space-1);
+  }
+
+  .freelance {
+    margin: var(--space-4) 0 0;
+    padding: var(--space-3);
+    border-left: 4px solid var(--color-accent);
+    background: var(--color-surface);
+  }
+</style>

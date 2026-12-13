@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!--
+    Fonte da imagem de compartilhamento (public/og.png, 1200x630).
+    Arte própria. Para regenerar: node scripts/gerar-og.mjs
+  -->
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <rect y="606" width="1200" height="24" fill="#0b5cad"/>
+  <g transform="translate(96 187) scale(16)" shape-rendering="crispEdges">
+    <path fill="#0b5cad" d="M1 0h14v1h1v14h-1v1h-14v-1h-1v-14h1z"/>
+    <path fill="#ffffff" d="M2 4h4v1h-4zM9 4h4v1h-4zM2 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM13 5h1v1h-1zM2 6h1v1h-1zM6 6h1v1h-1zM9 6h1v1h-1zM13 6h1v1h-1zM2 7h4v1h-4zM9 7h4v1h-4zM2 8h1v1h-1zM4 8h1v1h-1zM9 8h1v1h-1zM13 8h1v1h-1zM2 9h1v1h-1zM5 9h1v1h-1zM9 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM6 11h1v1h-1zM9 11h4v1h-4z"/>
+  </g>
+  <g font-family="'Segoe UI', system-ui, Roboto, Arial, sans-serif" fill="#1b1f24">
+    <text x="400" y="290" font-size="72" font-weight="700">Rafael Costa Biasi</text>
+    <text x="400" y="365" font-size="44" font-weight="600" fill="#0b5cad">Desenvolvedor Back-end Java</text>
+    <text x="400" y="430" font-size="32" fill="#4a5360">rafaelbiasi.com.br</text>
+  </g>
+</svg>

@@ -1,0 +1,258 @@
+---
+/**
+ * Currículo web (CV-01, CV-02, CV-05, CV-07, CV-08, Q-02).
+ * Todo o conteúdo vem de src/content/cv/<idioma>.yaml; aqui só há textos de interface.
+ * Ordem do HTML = ordem de leitura; nenhuma reordenação por CSS (CV-05).
+ */
+import { getEntry } from 'astro:content';
+import type { Lang } from '../../i18n/ui';
+import { readableUrl, useTranslations } from '../../i18n/utils';
+import BotaoImprimir from './BotaoImprimir.astro';
+import Experiencia from './Experiencia.astro';
+
+export interface Props {
+  lang: Lang;
+}
+
+/** CV-08: experiências iniciadas antes deste mês aparecem resumidas. */
+const INICIO_DETALHADO = '2016-01';
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const entry = await getEntry('cv', lang);
+if (!entry) {
+  throw new Error(
+    `Currículo não encontrado para o idioma "${lang}": crie src/content/cv/${lang}.yaml.`,
+  );
+}
+const cv = entry.data;
+---
+
+<div class="curriculo">
+  <header class="cabecalho">
+    <h1>{cv.cabecalho.nome}</h1>
+    <p class="cargo">{cv.cabecalho.cargo}</p>
+    <p class="local">
+      {cv.cabecalho.localizacao}. {cv.cabecalho.preferencia}
+    </p>
+    <BotaoImprimir lang={lang} />
+  </header>
+
+  <section aria-labelledby="cv-contato">
+    <h2 id="cv-contato">{t('cv.contact')}</h2>
+    <ul class="contato">
+      <li>
+        <span class="rotulo">{t('cv.email')}:</span>{' '}
+        <a href={`mailto:${cv.contato.email}`}>{cv.contato.email}</a>
+      </li>
+      {
+        cv.contato.links.map((link) => (
+          <li>
+            <span class="rotulo">{link.rotulo}:</span> <a href={link.url}>{readableUrl(link.url)}</a>
+          </li>
+        ))
+      }
+    </ul>
+    {cv.contato.freelance && <p class="freelance">{cv.contato.freelance}</p>}
+  </section>
+
+  <section aria-labelledby="cv-resumo">
+    <h2 id="cv-resumo">{t('cv.summary')}</h2>
+    <p>{cv.resumo}</p>
+  </section>
+
+  <section aria-labelledby="cv-habilidades">
+    <h2 id="cv-habilidades">{t('cv.skills')}</h2>
+    <h3>{t('cv.skills.main')}</h3>
+    <p>{cv.habilidades.principais.join(', ')}.</p>
+    {
+      cv.habilidades.tambem && (
+        <Fragment>
+          <h3>{t('cv.skills.also')}</h3>
+          <p>{cv.habilidades.tambem.join(', ')}.</p>
+        </Fragment>
+      )
+    }
+  </section>
+
+  <section aria-labelledby="cv-experiencia">
+    <h2 id="cv-experiencia">{t('cv.experience')}</h2>
+    {
+      cv.experiencias.map((e) => (
+        <Experiencia experiencia={e} lang={lang} compacta={e.inicio < INICIO_DETALHADO} />
+      ))
+    }
+  </section>
+
+  <section aria-labelledby="cv-projetos">
+    <h2 id="cv-projetos">{t('cv.projects')}</h2>
+    <ul>
+      {
+        cv.projetos.map((p) => (
+          <li>
+            <strong>{p.nome}:</strong> {p.descricao}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="cv-formacao">
+    <h2 id="cv-formacao">{t('cv.education')}</h2>
+    <ul>
+      {
+        cv.formacao.map((f) => (
+          <li>
+            {f.titulo}
+            {f.instituicao && `, ${f.instituicao}`}, {f.ano}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="cv-idiomas">
+    <h2 id="cv-idiomas">{t('cv.languages')}</h2>
+    <ul>
+      {
+        cv.idiomas.map((i) => (
+          <li>
+            <strong>{i.idioma}:</strong> {i.nivel}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</div>
+
+<style>
+  .curriculo {
+    overflow-wrap: break-word;
+  }
+
+  .cabecalho {
+    padding-bottom: var(--space-4);
+    border-bottom: 3px solid var(--color-accent);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: var(--font-size-2xl);
+  }
+
+  .cargo {
+    margin: var(--space-2) 0 0;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-accent);
+  }
+
+  .local {
+    margin: var(--space-1) 0 0;
+    color: var(--color-text-muted);
+  }
+
+  section {
+    margin-top: var(--space-5);
+  }
+
+  h2 {
+    margin: 0 0 var(--space-3);
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--color-border);
+    font-size: var(--font-size-xl);
+  }
+
+  section > h3 {
+    margin: var(--space-3) 0 var(--space-1);
+    font-size: var(--font-size-base);
+  }
+
+  section > h2 + h3 {
+    margin-top: 0;
+  }
+
+  p {
+    margin: 0 0 var(--space-2);
+  }
+
+  ul {
+    margin: 0;
+    padding-left: var(--space-4);
+  }
+
+  li + li {
+    margin-top: var(--space-1);
+  }
+
+  .contato {
+    padding: 0;
+    list-style: none;
+  }
+
+  .contato a {
+    overflow-wrap: anywhere;
+  }
+
+  .freelance {
+    margin-top: var(--space-3);
+  }
+
+  .rotulo {
+    font-weight: var(--font-weight-bold);
+  }
+
+  @media print {
+    .cabecalho {
+      padding-bottom: 2.5mm;
+      border-bottom-width: 2px;
+    }
+
+    h1 {
+      font-size: 20pt;
+    }
+
+    .cargo {
+      margin-top: 1mm;
+      font-size: 12pt;
+    }
+
+    section {
+      margin-top: 4.5mm;
+    }
+
+    h2 {
+      margin-bottom: 2mm;
+      padding-bottom: 1mm;
+      font-size: 12pt;
+    }
+
+    section > h3 {
+      margin: 2mm 0 0.5mm;
+    }
+
+    p {
+      margin-bottom: 1mm;
+    }
+
+    li + li {
+      margin-top: 0.5mm;
+    }
+
+    /* Contato em uma linha; a ordem do HTML não muda (CV-05). */
+    .contato {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 6mm;
+    }
+
+    .contato li + li {
+      margin-top: 0;
+    }
+
+    .freelance {
+      margin-top: 1mm;
+    }
+  }
+</style>

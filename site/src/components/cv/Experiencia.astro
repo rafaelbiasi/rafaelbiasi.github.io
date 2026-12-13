@@ -1,0 +1,123 @@
+---
+/**
+ * Uma experiência profissional. Todo o texto vem do YAML (CV-01).
+ * Experiências compactas (anteriores a 2016, CV-08) viram um parágrafo.
+ */
+import type { Cv } from '../../content/cv-schema';
+import type { Lang } from '../../i18n/ui';
+import { formatMonth, useTranslations } from '../../i18n/utils';
+
+export interface Props {
+  experiencia: Cv['experiencias'][number];
+  lang: Lang;
+  compacta?: boolean | undefined;
+}
+
+const { experiencia: e, lang, compacta = false } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<article class:list={['experiencia', { compacta }]}>
+  <header>
+    <h3>{e.cargo}</h3>
+    <p class="organizacao">
+      {e.empresa}{e.complemento && ` (${e.complemento})`}
+    </p>
+    <p class="periodo">
+      <time datetime={e.inicio}>{formatMonth(e.inicio, lang)}</time>{` ${t('cv.dateTo')} `}{e.fim ? <time datetime={e.fim}>{formatMonth(e.fim, lang)}</time> : t('cv.present')}
+    </p>
+  </header>
+
+  {
+    compacta ? (
+      <p class="destaques">
+        {e.destaques.map((d, i) => (
+          <Fragment>
+            {i > 0 && ' '}
+            {d.cliente && <strong>{d.cliente}:</strong>} {d.texto}
+          </Fragment>
+        ))}
+      </p>
+    ) : (
+      <ul class="destaques">
+        {e.destaques.map((d) => (
+          <li>
+            {d.cliente && <strong>{d.cliente}:</strong>} {d.texto}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</article>
+
+<style>
+  .experiencia + .experiencia {
+    margin-top: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+  }
+
+  h3 {
+    margin: 0;
+    font-size: var(--font-size-lg);
+  }
+
+  .organizacao {
+    margin: var(--space-1) 0 0;
+    font-weight: var(--font-weight-bold);
+  }
+
+  .periodo {
+    margin: 0 0 var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+  }
+
+  .destaques {
+    margin: 0;
+  }
+
+  ul.destaques {
+    padding-left: var(--space-4);
+  }
+
+  ul.destaques li + li {
+    margin-top: var(--space-1);
+  }
+
+  .compacta h3 {
+    font-size: var(--font-size-base);
+  }
+
+  .compacta .destaques {
+    font-size: var(--font-size-sm);
+  }
+
+  @media print {
+    /* Uma experiência não é dividida entre páginas (CV-04). */
+    .experiencia {
+      break-inside: avoid;
+    }
+
+    .experiencia + .experiencia {
+      margin-top: 3mm;
+      padding-top: 3mm;
+    }
+
+    header {
+      break-after: avoid;
+    }
+
+    h3 {
+      font-size: 11pt;
+    }
+
+    .periodo {
+      margin-bottom: 1mm;
+    }
+
+    ul.destaques li + li {
+      margin-top: 0.5mm;
+    }
+  }
+</style>
