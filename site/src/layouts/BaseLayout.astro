@@ -1,0 +1,116 @@
+---
+/**
+ * Layout base da parte profissional: sóbrio, acessível e sem JavaScript.
+ */
+import Seo from '../components/Seo.astro';
+import { languages } from '../i18n/ui';
+import { getLangFromUrl, localizePath, useTranslations } from '../i18n/utils';
+import '../styles/global.css';
+
+export interface Props {
+  title: string;
+  description: string;
+  image?: string | undefined;
+  imageAlt?: string | undefined;
+  noindex?: boolean | undefined;
+}
+
+const { title, description, image, imageAlt, noindex } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<!doctype html>
+<html lang={languages[lang].htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="generator" content={Astro.generator} />
+    <Seo
+      title={title}
+      description={description}
+      lang={lang}
+      image={image}
+      imageAlt={imageAlt}
+      noindex={noindex}
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">{t('a11y.skipToContent')}</a>
+
+    <header class="site-header">
+      <div class="container">
+        <a class="site-name" href={localizePath('/', lang)}>{t('site.name')}</a>
+        <nav aria-label={t('nav.label')}>
+          <ul>
+            <li><a href={localizePath('/', lang)}>{t('nav.home')}</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo" tabindex="-1">
+      <div class="container">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <a href="https://github.com/rafaelbiasi/rafaelbiasi.github.io">{t('footer.source')}</a>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .container {
+    max-width: var(--measure);
+    margin-inline: auto;
+    padding-inline: var(--space-3);
+  }
+
+  .site-header {
+    border-bottom: 1px solid var(--color-border);
+    padding-block: var(--space-3);
+  }
+
+  .site-header .container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .site-name {
+    color: var(--color-text);
+    font-weight: var(--font-weight-bold);
+    text-decoration: none;
+  }
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  main {
+    padding-block: var(--space-5);
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--color-border);
+    padding-block: var(--space-4);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+  }
+</style>

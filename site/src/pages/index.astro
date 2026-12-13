@@ -1,0 +1,26 @@
+---
+/** Página de exemplo da T01. Será substituída pela página inicial na T05. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const t = useTranslations(getLangFromUrl(Astro.url));
+---
+
+<BaseLayout title={t('home.title')} description={t('home.description')}>
+  <h1>{t('home.title')}</h1>
+  <p class="role">{t('home.role')}</p>
+  <p>{t('home.placeholder')}</p>
+</BaseLayout>
+
+<style>
+  h1 {
+    font-size: var(--font-size-2xl);
+    margin-block: 0 var(--space-2);
+  }
+
+  .role {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-muted);
+    margin-block: 0 var(--space-4);
+  }
+</style>
