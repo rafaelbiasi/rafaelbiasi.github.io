@@ -1,0 +1,149 @@
+# Currículo em português (pt-BR).
+# Conteúdo aprovado: seção 5.2 de docs/especificacao.md.
+# A estrutura é validada na geração por src/content.config.ts (CV-01).
+# Sem telefone, endereço residencial ou documentos (CV-07).
+
+cabecalho:
+  nome: Rafael Costa Biasi
+  cargo: Desenvolvedor Back-end Java
+  localizacao: São Paulo (SP)
+  preferencia: Preferência por trabalho remoto; aberto a híbrido.
+
+contato:
+  email: rafael.biasi+resume@gmail.com
+  links:
+    - rotulo: LinkedIn
+      url: https://www.linkedin.com/in/rafael-biasi/
+    - rotulo: GitHub
+      url: https://github.com/rafaelbiasi
+  freelance: Também disponível para trabalhos freelance.
+
+resumo: >-
+  Desde 2006 com Java, em integração de sistemas e modernização de legados:
+  de Struts para Spring Boot, middleware com Apache Camel e SAP Commerce.
+  Fora do trabalho, crio ferramentas para problemas reais, em software e hardware.
+
+# Da mais recente para a mais antiga. Sem "fim" = experiência atual.
+experiencias:
+  - empresa: Nava
+    cargo: Analista Desenvolvedor Java
+    inicio: 2024-06
+    destaques:
+      - cliente: Banco BV
+        texto: >-
+          modernizei, praticamente sozinho, sistemas financeiros em Struts para
+          Spring Boot e Angular, com apoio do Microsoft 365 Copilot.
+      - cliente: Vtal
+        texto: >-
+          participei da arquitetura e da integração de APIs para abertura de
+          chamados sobre problemas de rede.
+      - cliente: Flex/Alma
+        texto: >-
+          mantive a plataforma de monitoramento de TI e implementei
+          funcionalidades, como a integração com o GLPI
+
+  - empresa: Projetos pessoais
+    cargo: Estudo independente
+    inicio: 2023-01
+    fim: 2024-06
+    destaques:
+      - texto: >-
+          Tecnologias e práticas de desenvolvimento, ferramentas de IA e
+          integração entre hardware e software
+
+  - empresa: Keyrus Brasil
+    cargo: Analista Desenvolvedor Java Sênior
+    inicio: 2018-03
+    fim: 2023-01
+    destaques:
+      - cliente: Carrefour
+        texto: operação com vários centros de distribuição.
+      - cliente: Alkosto
+        texto: vários sites (Alkosto, Kalley, Ktronix) na mesma plataforma.
+      - cliente: Amway
+        texto: >-
+          grande parte da migração de versão do Hybris e autenticação 3DS 2.0
+          nos pagamentos.
+      - texto: Merge e deploy em teste e produção
+
+  - empresa: Flexvision
+    complemento: atual Nava
+    cargo: Analista Desenvolvedor Java
+    inicio: 2016-12
+    fim: 2018-03
+    destaques:
+      - cliente: Oi
+        texto: >-
+          middleware com Apache Camel para cadastro e edição de equipamentos de
+          rede em quatro sistemas
+
+  - empresa: Spread
+    complemento: alocado na Petrobras
+    cargo: Desenvolvedor de Sistemas
+    inicio: 2012-09
+    fim: 2016-03
+    destaques:
+      - texto: >-
+          Mesclagem de cenários logísticos e diagrama visual com roteamento
+          próprio
+
+  - empresa: Freeddom
+    complemento: antiga Paggo
+    cargo: Analista de Sistemas
+    inicio: 2008-08
+    fim: 2012-08
+    destaques:
+      - texto: >-
+          Pagamentos móveis, integração de URA e participação em projeto de
+          contabilização de cartão de crédito com HornetQ
+
+projetos:
+  - nome: Ponte
+    descricao: >-
+      teclado e mouse de um computador controlando outro, por um adaptador
+      CH9329, em Java.
+  - nome: CodeMerge
+    descricao: ferramenta em Java que reúne arquivos de código em um único Markdown.
+
+habilidades:
+  principais:
+    - Java (6 a 21 no trabalho)
+    - Spring Boot
+    - REST
+    - microsserviços
+    - Apache Camel
+    - SAP Commerce/Hybris
+    - Groovy
+    - MySQL
+    - Oracle Database
+    - JUnit
+    - Mockito
+    - Maven
+    - Git
+  tambem:
+    - Angular
+    - JavaScript
+    - Node.js
+    - HTML
+    - CSS
+    - Struts
+    - Hibernate
+
+formacao:
+  - titulo: Tecnólogo em Comunicação Digital Web Design
+    instituicao: UNIP
+    ano: 2004
+  - titulo: Academia do Java
+    instituicao: Globalcode
+    ano: 2006
+  - titulo: SCJP 5.0
+    ano: 2008
+  - titulo: Academia do Arquiteto
+    instituicao: Globalcode
+    ano: 2012
+
+idiomas:
+  - idioma: Português
+    nivel: nativo
+  - idioma: Inglês
+    nivel: leitura intermediária; conversação básica
