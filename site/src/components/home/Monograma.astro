@@ -1,0 +1,37 @@
+---
+/**
+ * Único detalhe em pixel art da parte profissional (seção 4): monograma "RB",
+ * 16x16, arte própria. Decorativo: oculto para leitores de tela.
+ * O mesmo desenho é o favicon (public/favicon.svg) e está na imagem de
+ * compartilhamento (assets-src/og.svg).
+ */
+---
+
+<svg
+  class="monograma"
+  viewBox="0 0 16 16"
+  width="64"
+  height="64"
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path class="fundo" d="M1 0h14v1h1v14h-1v1h-14v-1h-1v-14h1z"></path>
+  <path class="letras" d="M2 4h4v1h-4zM9 4h4v1h-4zM2 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM13 5h1v1h-1zM2 6h1v1h-1zM6 6h1v1h-1zM9 6h1v1h-1zM13 6h1v1h-1zM2 7h4v1h-4zM9 7h4v1h-4zM2 8h1v1h-1zM4 8h1v1h-1zM9 8h1v1h-1zM13 8h1v1h-1zM2 9h1v1h-1zM5 9h1v1h-1zM9 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM6 11h1v1h-1zM9 11h4v1h-4z"></path>
+</svg>
+
+<style>
+  .monograma {
+    flex: none;
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  .fundo {
+    fill: var(--color-accent);
+  }
+
+  .letras {
+    fill: var(--color-bg);
+  }
+</style>

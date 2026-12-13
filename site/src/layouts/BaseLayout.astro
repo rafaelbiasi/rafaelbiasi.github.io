@@ -15,9 +15,16 @@ export interface Props {
   noindex?: boolean | undefined;
 }
 
-const { title, description, image, imageAlt, noindex } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+/** Imagem de compartilhamento padrão (Q-04): public/og.png, gerada de assets-src/og.svg. */
+const {
+  title,
+  description,
+  image = '/og.png',
+  imageAlt = t('meta.ogImageAlt'),
+  noindex,
+} = Astro.props;
 
 const navItems = [
   { href: localizePath('/', lang), label: t('nav.home') },
@@ -33,6 +40,7 @@ const currentPath = normalizePath(Astro.url.pathname);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <meta name="generator" content={Astro.generator} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <Seo
       title={title}
       description={description}
