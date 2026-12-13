@@ -7,6 +7,7 @@
 import { getEntry } from 'astro:content';
 import type { Lang } from '../../i18n/ui';
 import { readableUrl, useTranslations } from '../../i18n/utils';
+import BotaoImprimir from './BotaoImprimir.astro';
 import Experiencia from './Experiencia.astro';
 
 export interface Props {
@@ -35,6 +36,7 @@ const cv = entry.data;
     <p class="local">
       {cv.cabecalho.localizacao}. {cv.cabecalho.preferencia}
     </p>
+    <BotaoImprimir lang={lang} />
   </header>
 
   <section aria-labelledby="cv-contato">
@@ -199,5 +201,58 @@ const cv = entry.data;
 
   .rotulo {
     font-weight: var(--font-weight-bold);
+  }
+
+  @media print {
+    .cabecalho {
+      padding-bottom: 2.5mm;
+      border-bottom-width: 2px;
+    }
+
+    h1 {
+      font-size: 20pt;
+    }
+
+    .cargo {
+      margin-top: 1mm;
+      font-size: 12pt;
+    }
+
+    section {
+      margin-top: 4.5mm;
+    }
+
+    h2 {
+      margin-bottom: 2mm;
+      padding-bottom: 1mm;
+      font-size: 12pt;
+    }
+
+    section > h3 {
+      margin: 2mm 0 0.5mm;
+    }
+
+    p {
+      margin-bottom: 1mm;
+    }
+
+    li + li {
+      margin-top: 0.5mm;
+    }
+
+    /* Contato em uma linha; a ordem do HTML não muda (CV-05). */
+    .contato {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 6mm;
+    }
+
+    .contato li + li {
+      margin-top: 0;
+    }
+
+    .freelance {
+      margin-top: 1mm;
+    }
   }
 </style>

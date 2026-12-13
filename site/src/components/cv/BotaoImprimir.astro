@@ -1,0 +1,59 @@
+---
+/**
+ * Botão "Imprimir / salvar PDF" (CV-03), usando a impressão do navegador.
+ * Sem JavaScript o botão continua escondido e uma dica de atalho aparece
+ * no lugar, então a página não depende de JavaScript (CV-02).
+ */
+import type { Lang } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/utils';
+
+export interface Props {
+  lang: Lang;
+}
+
+const t = useTranslations(Astro.props.lang);
+---
+
+<div class="imprimir nao-imprimir">
+  <button type="button" data-imprimir hidden>{t('cv.print')}</button>
+  <noscript><p>{t('cv.printHint')}</p></noscript>
+</div>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-imprimir]')) {
+    button.hidden = false;
+    button.addEventListener('click', () => window.print());
+  }
+</script>
+
+<style>
+  .imprimir {
+    margin-top: var(--space-3);
+  }
+
+  .imprimir p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+  }
+
+  button {
+    padding: var(--space-2) var(--space-3);
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius);
+    background: var(--color-bg);
+    color: var(--color-accent);
+    font: inherit;
+    font-weight: var(--font-weight-bold);
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
+
+  button[hidden] {
+    display: none;
+  }
+</style>

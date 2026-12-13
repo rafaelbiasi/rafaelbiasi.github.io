@@ -92,4 +92,32 @@ const t = useTranslations(lang);
   .compacta .destaques {
     font-size: var(--font-size-sm);
   }
+
+  @media print {
+    /* Uma experiência não é dividida entre páginas (CV-04). */
+    .experiencia {
+      break-inside: avoid;
+    }
+
+    .experiencia + .experiencia {
+      margin-top: 3mm;
+      padding-top: 3mm;
+    }
+
+    header {
+      break-after: avoid;
+    }
+
+    h3 {
+      font-size: 11pt;
+    }
+
+    .periodo {
+      margin-bottom: 1mm;
+    }
+
+    ul.destaques li + li {
+      margin-top: 0.5mm;
+    }
+  }
 </style>

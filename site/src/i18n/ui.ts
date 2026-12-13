@@ -37,6 +37,8 @@ const ptBr = {
   'cv.languages': 'Idiomas',
   'cv.present': 'atual',
   'cv.dateTo': 'a',
+  'cv.print': 'Imprimir / salvar PDF',
+  'cv.printHint': 'Para imprimir ou salvar em PDF, use Ctrl+P (⌘+P no Mac).',
 } as const;
 
 export type UiKey = keyof typeof ptBr;
