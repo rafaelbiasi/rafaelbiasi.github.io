@@ -3,3 +3,12 @@ title: Rafael Biasi
 #description:
 #show_downloads: true
 theme: jekyll-theme-minimal
+
+# Só vale se a publicação voltar a ser "Deploy from a branch" (plano de volta,
+# docs/publicacao.md): o Jekyll ignora o site novo e a documentação e publica
+# apenas o index.html antigo da raiz.
+exclude:
+  - site
+  - docs
+  - AGENTS.md
+  - CLAUDE.md
