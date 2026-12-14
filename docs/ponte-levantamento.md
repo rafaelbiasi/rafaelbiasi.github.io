@@ -135,9 +135,9 @@ Por três PRs, todos mergeados: #17, #18 e #19.
 - **Repositório novo:** `rafaelbiasi/ponte-teclado-mouse` foi criado público, com a mesma descrição e a licença MIT.
   - Tem um único commit, `4f8b98f` ("Ponte de Teclado e Mouse 1.0.0"), com o endereço noreply como autor e committer.
   - Os arquivos são os mesmos do `main` antigo depois do #19 (árvore `d4edbd7`). O `mvnw` e o `.githooks/pre-commit` continuam executáveis.
-- **Cópia local (`POCHID`):**
-  - `origin` e `main` são o repositório novo;
-  - o remoto `antigo` e o ramo `historico-antigo` guardam o histórico velho.
+- **Cópia local (`POCHID`):** só tem o remoto `origin` e o ramo `main`, ambos do repositório novo.
+- **Histórico antigo:** fica só no repositório antigo, privado, com o `main` em `82deb28` (merge do #19). Nenhuma cópia
+  local aponta para ele; para consultá-lo, clone `rafaelbiasi/ponte-teclado-mouse-antigo`.
 - **E-mail privado:** a opção "Keep my email addresses private" foi ativada na conta do GitHub. Antes disso, os merges dos PRs #17 a #19 ainda usaram o e-mail pessoal; eles ficaram só no repositório antigo.
 
 ### Passo 4: conferência
