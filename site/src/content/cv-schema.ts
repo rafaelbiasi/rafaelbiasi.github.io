@@ -5,7 +5,7 @@
  */
 import { z } from 'astro/zod';
 
-const texto = (campo: string) =>
+export const texto = (campo: string) =>
   z
     .string({
       error: (issue) =>
@@ -16,7 +16,7 @@ const texto = (campo: string) =>
     .trim()
     .min(1, { error: `O campo "${campo}" não pode ficar vazio.` });
 
-const lista = <T extends z.ZodType>(campo: string, item: T) =>
+export const lista = <T extends z.ZodType>(campo: string, item: T) =>
   z
     .array(item, {
       error: (issue) =>
@@ -26,7 +26,7 @@ const lista = <T extends z.ZodType>(campo: string, item: T) =>
     })
     .min(1, { error: `A lista "${campo}" precisa ter pelo menos um item.` });
 
-const objeto = <T extends z.core.$ZodLooseShape>(campo: string, forma: T) =>
+export const objeto = <T extends z.core.$ZodLooseShape>(campo: string, forma: T) =>
   z.strictObject(forma, {
     error: (issue) =>
       issue.code === 'unrecognized_keys'
@@ -107,6 +107,8 @@ export const cvSchema = objeto('currículo', {
     objeto('projeto', {
       nome: texto('nome'),
       descricao: texto('descricao'),
+      /** Identificador do estudo de caso em src/content/projetos/<idioma>/<estudo>.md, se houver. */
+      estudo: texto('estudo').optional(),
     }),
   ),
   habilidades: objeto('habilidades', {

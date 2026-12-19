@@ -56,6 +56,12 @@ const description = `${cv.cabecalho.nome}, ${cv.cabecalho.cargo}. ${cv.resumo}`;
         cv.projetos.map((p) => (
           <li>
             <strong>{p.nome}:</strong> {p.descricao}
+            {p.estudo && (
+              <>
+                {' '}
+                <a href={localizePath(`/projetos/${p.estudo}/`, lang)}>{t('projects.read')}</a>
+              </>
+            )}
           </li>
         ))
       }

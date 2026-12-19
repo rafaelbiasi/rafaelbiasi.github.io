@@ -28,9 +28,16 @@ const {
 
 const navItems = [
   { href: localizePath('/', lang), label: t('nav.home') },
+  { href: localizePath('/projetos/', lang), label: t('nav.projects') },
   { href: localizePath('/cv/', lang), label: t('nav.cv') },
 ];
 const currentPath = normalizePath(Astro.url.pathname);
+/** "page" na própria página; "true" em uma página dentro da seção (ex.: /projetos/ponte/). */
+function ariaCurrent(href: string): 'page' | 'true' | undefined {
+  const base = normalizePath(href);
+  if (base === currentPath) return 'page';
+  return base !== localizePath('/', lang) && currentPath.startsWith(`${base}/`) ? 'true' : undefined;
+}
 ---
 
 <!doctype html>
@@ -63,7 +70,7 @@ const currentPath = normalizePath(Astro.url.pathname);
                 <li>
                   <a
                     href={item.href}
-                    aria-current={normalizePath(item.href) === currentPath ? 'page' : undefined}
+                    aria-current={ariaCurrent(item.href)}
                   >
                     {item.label}
                   </a>
@@ -124,7 +131,7 @@ const currentPath = normalizePath(Astro.url.pathname);
     list-style: none;
   }
 
-  nav a[aria-current='page'] {
+  nav a[aria-current] {
     color: var(--color-text);
     font-weight: var(--font-weight-bold);
     text-decoration: none;
