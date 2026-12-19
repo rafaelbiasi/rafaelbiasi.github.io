@@ -99,6 +99,7 @@ experiencias:
 
 projetos:
   - nome: Ponte
+    estudo: ponte
     descricao: >-
       teclado e mouse de um computador controlando outro, por um adaptador
       CH9329, em Java.

@@ -1,0 +1,85 @@
+---
+/** Lista de estudos de caso (T09). Textos vêm da coleção "projetos". */
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { Lang } from '../../i18n/ui';
+import { localizePath, useTranslations } from '../../i18n/utils';
+
+const lang: Lang = 'pt-br';
+const t = useTranslations(lang);
+
+const estudos = (await getCollection('projetos'))
+  .filter((e) => e.id.startsWith(`${lang}/`))
+  .sort((a, b) => a.data.ordem - b.data.ordem)
+  .map((e) => ({ ...e, estudo: e.id.slice(lang.length + 1) }));
+---
+
+<BaseLayout title={t('projects.title')} description={t('projects.intro')}>
+  <h1>{t('projects.title')}</h1>
+  <p class="intro">{t('projects.intro')}</p>
+
+  <ul class="lista">
+    {
+      estudos.map((e) => (
+        <li>
+          <article>
+            <h2>
+              <a href={localizePath(`/projetos/${e.estudo}/`, lang)}>{e.data.titulo}</a>
+            </h2>
+            <p>{e.data.resumo}</p>
+            <p class="meta">
+              {t('projects.status')}: {e.data.situacao}
+            </p>
+            <p>
+              <a href={localizePath(`/projetos/${e.estudo}/`, lang)}>{t('projects.read')}</a>
+            </p>
+          </article>
+        </li>
+      ))
+    }
+  </ul>
+</BaseLayout>
+
+<style>
+  h1 {
+    margin: 0;
+    font-size: var(--font-size-2xl);
+    line-height: var(--line-height-tight);
+  }
+
+  .intro {
+    margin: var(--space-2) 0 0;
+    color: var(--color-text-muted);
+  }
+
+  .lista {
+    margin: var(--space-5) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lista li + li {
+    margin-top: var(--space-4);
+  }
+
+  article {
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+  }
+
+  h2 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--font-size-xl);
+  }
+
+  article p {
+    margin: var(--space-2) 0 0;
+  }
+
+  .meta {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+  }
+</style>
