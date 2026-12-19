@@ -50,17 +50,12 @@ O código completo, o README e a especificação funcional estão no [repositór
 - **Movimentos atrasados.** Ao devolver o controle ao computador local, o Windows ainda pode entregar movimentos do mouse calculados a partir da posição antiga do ponteiro. A aplicação os descarta.
 - **Quadros sem cabeçalho.** Com o mouse em uso, o adaptador às vezes perde o início de uma mensagem que envia ao computador local: foram 4 em 6.014 mensagens de 8 bytes. A aplicação descarta o resto até o próximo quadro válido, em vez de tratar a situação como falha, o que derrubaria a conexão.
 - **Perda de blocos com os dois sentidos em uso.** Medindo com o adaptador real, com o computador remoto enviando um bloco de 16 bytes a cada 8 ms, de 10% a 29% dos blocos no sentido serial para USB se perderam. Enviar um bloco antes da resposta do anterior piorava: cerca de cinco vezes mais perdas. A solução foi enviar um bloco só depois da resposta do anterior e acumular as confirmações dos dados de menor prioridade. Com isso, um arquivo trafega a cerca de 5,5 a 6 KB/s do computador local ao remoto, e a 7,3 KB/s no sentido contrário, a 115200 bps.
-- **Velocidade da serial.** A 9600 bps, o ponteiro fica limitado a cerca de 48 atualizações por segundo. Com 115200 bps, a medição deu cerca de 296 por segundo, mas essa velocidade não é suportada quando o adaptador é alimentado com 3,3 V.
-- **Um erro silencioso de 64 bits.** Com a biblioteca JNA, uma constante de ponteiro `-1` escrita como `int` vira `0xFFFFFFFF` em 64 bits, e o Windows recusava o pedido de janela sempre no topo sem nenhum erro aparente. A correção foi usar `-1L`.
-- **Um travamento sem causa conhecida.** Uma vez, depois de mudar para 115200 bps e reiniciar o chip por comando, nada mais chegou ao USB, embora o chip confirmasse os envios. Religar o cabo resolveu. A causa não foi determinada; a suspeita é a controladora USB usada no teste ou o próprio reinício.
+- **Velocidade da serial.** A 9600 bps, o ponteiro fica limitado a cerca de 48 atualizações por segundo. Com 115200 bps, a medição deu cerca de 296 por segundo.
 
 ## Limites
 
 - Funciona só no Windows de 64 bits, com um único computador remoto. O programa do computador remoto também é só para Windows.
 - Não transmite vídeo nem áudio, não copia imagens e não compartilha pastas. Os arquivos enviados são pequenos, e a vazão é baixa, como mostram os números acima.
-- Foi medido com um único adaptador. Outros adaptadores, o Linux, as teclas multimídia a 115200 bps e o uso por horas seguidas ainda não foram testados.
-- Parte da validação usa as duas pontas do cabo no mesmo computador, em testes que só rodam por pedido e fora do CI. A versão cifrada do canal, a escolha dos sentidos de copiar e colar no computador local, a trava do ponteiro, o movimento automático e o brilho na borda ainda não foram conferidos com dois computadores.
-- Os dois computadores devem ser seus ou usados com a autorização de quem for responsável por eles.
 
 ## Uso de IA
 
